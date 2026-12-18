@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>크롱 키우기</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Jua&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Jua', -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+    background: #1a1a2e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+  }
+
+  #app {
+    width: 100%;
+    max-width: 480px;
+    height: 100vh;
+    height: 100dvh;
+    position: relative;
+    overflow: hidden;
+    background: #87CEEB;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    transition: background 0.35s ease;
+  }
+
+  /* 똥 등급별 4초 배경 테마 */
+  #app.poop-bg-normal {
+    background: linear-gradient(180deg, #8d5524 0%, #6d4c41 55%, #4e342e 100%) !important;
+  }
+  #app.poop-bg-silver {
+    background: linear-gradient(180deg, #cfd8dc 0%, #90a4ae 55%, #607d8b 100%) !important;
+  }
+  #app.poop-bg-gold {
+    background: linear-gradient(180deg, #fff59d 0%, #fbc02d 55%, #f57f17 100%) !important;
+  }
+  #app.poop-bg-rainbow {
+    background: linear-gradient(135deg, #ff5252, #ffab40, #ffd740, #69f0ae, #40c4ff, #e040fb) !important;
+  }
+
+  /* ================= 시작 화면 ================= */
+  #start-screen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, #4facfe 0%, #8fd3f4 65%, #a8edea 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  #start-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.05);
+  }
+
+  .bg-cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 50px;
+    animation: floatCloud 18s linear infinite;
+    pointer-events: none;
+  }
+  .bg-cloud::before, .bg-cloud::after {
+    content: '';
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+  }
+  .bg-cloud.c1 { width: 110px; height: 36px; top: 10%; left: -120px; animation-duration: 22s; }
+  .bg-cloud.c1::before { width: 50px; height: 50px; top: -24px; left: 16px; }
+  .bg-cloud.c1::after { width: 38px; height: 38px; top: -16px; right: 16px; }
+
+  .bg-cloud.c2 { width: 90px; height: 30px; top: 25%; left: -100px; animation-duration: 16s; animation-delay: 5s; }
+  .bg-cloud.c2::before { width: 40px; height: 40px; top: -18px; left: 12px; }
+  .bg-cloud.c2::after { width: 30px; height: 30px; top: -12px; right: 12px; }
+
+  @keyframes floatCloud {
+    from { transform: translateX(0); }
+    to { transform: translateX(650px); }
+  }
+
+  .title-cloud-wrap {
+    position: relative;
+    margin-bottom: 35px;
+    animation: bobbing 2.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .title-cloud {
+    position: relative;
+    width: 310px;
+    height: 125px;
+    background: #ffffff;
+    border-radius: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+      0 14px 0 #d4e6f7,
+      0 22px 30px rgba(0, 60, 120, 0.22),
+      inset 0 -8px 15px rgba(200, 225, 250, 0.7);
+    z-index: 2;
+  }
+
+  .title-cloud::before {
+    content: '';
+    position: absolute;
+    width: 135px;
+    height: 135px;
+    background: #ffffff;
+    border-radius: 50%;
+    top: -55px;
+    left: 38px;
+    z-index: -1;
+    box-shadow: inset 0 8px 12px rgba(255,255,255,0.9);
+  }
+
+  .title-cloud::after {
+    content: '';
+    position: absolute;
+    width: 105px;
+    height: 105px;
+    background: #ffffff;
+    border-radius: 50%;
+    top: -38px;
+    right: 40px;
+    z-index: -1;
+  }
+
+  .title-text {
+    font-size: 48px;
+    font-weight: 900;
+    color: #5cd65c;
+    letter-spacing: 2px;
+    -webkit-text-stroke: 2.5px #1f6b24;
+    text-shadow:
+      0 2px 0 #2e8b34,
+      0 4px 0 #247229,
+      0 6px 0 #1a591e,
+      0 8px 0 #114014,
+      0 12px 16px rgba(0, 0, 0, 0.3);
+    transform: translateY(-6px);
+  }
+
+  .start-crong {
+    width: 135px;
+    height: 135px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 5px solid #fff;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    margin-bottom: 40px;
+    animation: bobbing 2.2s ease-in-out infinite reverse;
+    pointer-events: none;
+  }
+
+  .start-cloud-btn {
+    position: relative;
+    width: 220px;
+    height: 80px;
+    background: #ffffff;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+      0 10px 0 #cfe2f5,
+      0 16px 24px rgba(0, 50, 100, 0.28);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    z-index: 20;
+    pointer-events: auto;
+  }
+
+  .start-cloud-btn::before {
+    content: '';
+    position: absolute;
+    width: 86px;
+    height: 86px;
+    background: #ffffff;
+    border-radius: 50%;
+    top: -34px;
+    left: 30px;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .start-cloud-btn::after {
+    content: '';
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    background: #ffffff;
+    border-radius: 50%;
+    top: -24px;
+    right: 30px;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .start-cloud-btn:active {
+    transform: translateY(7px);
+    box-shadow:
+      0 3px 0 #cfe2f5,
+      0 6px 12px rgba(0, 50, 100, 0.2);
+  }
+
+  .start-btn-text {
+    font-family: 'Jua', sans-serif;
+    font-size: 32px;
+    color: #ff7b00;
+    -webkit-text-stroke: 1.5px #993d00;
+    text-shadow:
+      0 2px 0 #cc5200,
+      0 4px 0 #993d00,
+      0 6px 8px rgba(0,0,0,0.2);
+    transform: translateY(-3px);
+    pointer-events: none;
+  }
+
+  @keyframes bobbing {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* ================= 상단 상태 바 ================= */
+  #hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 90;
+    pointer-events: none;
+  }
+
+  .hud-pill {
+    background: rgba(255, 255, 255, 0.95);
+    border: 3px solid #5c3a21;
+    border-radius: 25px;
+    padding: 6px 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 18px;
+    color: #3b2313;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.18);
+    pointer-events: auto;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .hud-pill.coin-pop {
+    transform: scale(1.22);
+    background: #fff9c4;
+    border-color: #f59e0b;
+  }
+
+  .coin-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background: radial-gradient(circle at 30% 30%, #fff176, #fbc02d);
+    border: 2px solid #b7791f;
+    border-radius: 50%;
+    font-size: 14px;
+    color: #744210;
+    font-weight: bold;
+  }
+
+  .routine-bar {
+    position: absolute;
+    top: 62px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.92);
+    border: 2.5px solid #5c3a21;
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 15px;
+    color: #4a2e16;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 50;
+    white-space: nowrap;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+  }
+
+  .step-dots {
+    display: flex;
+    gap: 4px;
+  }
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ddd;
+    border: 1.5px solid #888;
+  }
+  .dot.done { background: #4caf50; border-color: #2e7d32; }
+  .dot.current { background: #ff9800; border-color: #e65100; transform: scale(1.2); }
+
+  /* ================= 방 전환 화살표 ================= */
+  .nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 52px;
+    height: 64px;
+    background: rgba(255, 255, 255, 0.92);
+    border: 3.5px solid #5c3a21;
+    border-radius: 18px;
+    font-size: 28px;
+    color: #5c3a21;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 60;
+    box-shadow: 0 5px 0 #5c3a21;
+    transition: transform 0.1s;
+  }
+  .nav-arrow:active {
+    transform: translateY(calc(-50% + 4px));
+    box-shadow: 0 1px 0 #5c3a21;
+  }
+  .nav-arrow span {
+    font-size: 11px;
+    margin-top: -2px;
+  }
+  #btn-left { left: 10px; }
+  #btn-right { right: 10px; }
+  .nav-arrow.hidden { display: none; }
+
+  /* ================= 방 컨테이너 ================= */
+  .room {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 105px 20px 30px;
+  }
+  .room.active {
+    display: flex;
+  }
+
+  /* ================= 1. 크롱 방 (침실) ================= */
+  #room-bedroom {
+    background: linear-gradient(180deg, #fceabb 0%, #f8d49a 68%, #c68b59 68%, #a66e38 100%);
+    transition: filter 0.6s ease;
+  }
+
+  #night-tint {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 58, 0.42);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    z-index: 5;
+  }
+  #room-bedroom.is-night #night-tint {
+    opacity: 1;
+  }
+
+  /* 창문 */
+  .window-frame {
+    position: absolute;
+    top: 105px;
+    right: 26px;
+    width: 112px;
+    height: 125px;
+    background: #8b5a2b;
+    border: 5px solid #5c3a21;
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    z-index: 4;
+  }
+
+  .window-sky {
+    width: 100%;
+    height: 100%;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.6s ease;
+    background: linear-gradient(180deg, #4facfe 0%, #a1c4fd 100%);
+  }
+
+  #room-bedroom.is-night .window-sky {
+    background: linear-gradient(180deg, #0b1026 0%, #1e2a5a 100%);
+  }
+
+  .sun-moon {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    top: 16px;
+    left: 18px;
+    background: #ffeb3b;
+    box-shadow: 0 0 15px #ff9800;
+    transition: all 0.6s ease;
+  }
+
+  #room-bedroom.is-night .sun-moon {
+    background: #fff9c4;
+    box-shadow: 0 0 12px #fff59d;
+    left: 52px;
+    top: 14px;
+  }
+
+  .star {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  #room-bedroom.is-night .star { opacity: 1; }
+  .star.s1 { top: 20px; left: 16px; }
+  .star.s2 { top: 45px; left: 32px; }
+  .star.s3 { top: 60px; left: 72px; }
+
+  .window-cross-h {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: #5c3a21;
+    transform: translateY(-50%);
+  }
+  .window-cross-v {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: #5c3a21;
+    transform: translateX(-50%);
+  }
+
+  .window-label {
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    border: 2px solid #5c3a21;
+    border-radius: 10px;
+    padding: 1px 8px;
+    font-size: 13px;
+    color: #3b2313;
+    white-space: nowrap;
+  }
+
+  /* 밤잠 3초 타이머 배너 */
+  .sleep-timer-banner {
+    position: absolute;
+    top: 235px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.9);
+    border: 3px solid #38bdf8;
+    border-radius: 20px;
+    padding: 10px 20px;
+    color: #fff;
+    font-size: 17px;
+    text-align: center;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+    z-index: 35;
+    display: none;
+    animation: pulseBorder 1.2s infinite;
+  }
+  @keyframes pulseBorder {
+    0%, 100% { border-color: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
+    50% { border-color: #0284c7; box-shadow: 0 0 18px #0284c7; }
+  }
+
+  /* ================= 낮잠 악몽 퇴치 게임 화면 ================= */
+  #nightmare-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(18, 10, 36, 0.94);
+    z-index: 160;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 16px;
+    overflow: hidden;
+  }
+  #nightmare-overlay.show {
+    display: flex;
+  }
+
+  .alarm-header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: sirenFlash 0.5s infinite alternate;
+  }
+  .siren-icon {
+    font-size: 44px;
+  }
+  .alarm-title {
+    color: #ef4444;
+    font-size: 25px;
+    font-weight: bold;
+    text-shadow: 0 0 12px #dc2626, 0 2px 4px #000;
+    text-align: center;
+  }
+  .alarm-subtitle {
+    color: #fbcfe8;
+    font-size: 15px;
+    text-align: center;
+    background: rgba(0,0,0,0.4);
+    padding: 4px 14px;
+    border-radius: 15px;
+  }
+
+  @keyframes sirenFlash {
+    from { background: rgba(239, 68, 68, 0.15); }
+    to { background: rgba(239, 68, 68, 0.45); }
+  }
+
+  .nightmare-field {
+    width: 100%;
+    height: 52%;
+    position: relative;
+    background: radial-gradient(circle, #311042 0%, #11051b 100%);
+    border: 4px solid #701a75;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: inset 0 0 25px rgba(0,0,0,0.8);
+  }
+
+  /* 악당 캐릭터 */
+  .villain {
+    position: absolute;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    cursor: pointer;
+    background: rgba(220, 38, 38, 0.25);
+    border: 3px solid #f87171;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+    animation: floatVillain 2.4s ease-in-out infinite alternate;
+    transition: transform 0.1s;
+  }
+  .villain:active {
+    transform: scale(0.8);
+  }
+
+  @keyframes floatVillain {
+    0% { transform: translateY(0px) rotate(-6deg); }
+    100% { transform: translateY(-14px) rotate(6deg); }
+  }
+
+  /* 펑 타격 이펙트 */
+  .hit-puff {
+    position: absolute;
+    font-size: 30px;
+    pointer-events: none;
+    z-index: 10;
+    animation: hitFade 0.45s ease-out forwards;
+  }
+  @keyframes hitFade {
+    0% { transform: scale(0.6); opacity: 1; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+
+  .nightmare-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .villain-counter {
+    background: #f43f5e;
+    color: #fff;
+    font-size: 19px;
+    padding: 6px 18px;
+    border-radius: 18px;
+    border: 2px solid #fff;
+    box-shadow: 0 4px 10px rgba(244, 63, 94, 0.4);
+  }
+
+  /* 큰 침대 */
+  .bed-area {
+    position: relative;
+    margin-top: auto;
+    margin-bottom: 18px;
+    width: 280px;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    z-index: 10;
+  }
+
+  .bed-headboard {
+    width: 250px;
+    height: 105px;
+    background: #8d5524;
+    border: 5px solid #4e2c0f;
+    border-radius: 24px 24px 0 0;
+    position: absolute;
+    bottom: 92px;
+    z-index: 1;
+  }
+
+  .bed-pillow {
+    width: 140px;
+    height: 42px;
+    background: #fff;
+    border: 3px solid #cbd5e1;
+    border-radius: 20px;
+    position: absolute;
+    bottom: 98px;
+    z-index: 2;
+  }
+
+  .bed-mattress {
+    width: 270px;
+    height: 112px;
+    background: #e2e8f0;
+    border: 5px solid #4e2c0f;
+    border-radius: 18px;
+    position: relative;
+    z-index: 3;
+    overflow: hidden;
+    box-shadow: 0 10px 18px rgba(0,0,0,0.28);
+    pointer-events: none;
+  }
+
+  .bed-blanket {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 74px;
+    background: repeating-linear-gradient(
+      45deg,
+      #4fc3f7,
+      #4fc3f7 15px,
+      #29b6f6 15px,
+      #29b6f6 30px
+    );
+    border-top: 5px solid #0288d1;
+    z-index: 5;
+    transition: height 0.4s ease;
+  }
+
+  .bed-area.sleeping .bed-blanket {
+    height: 88px;
+  }
+
+  .crong-bedroom {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 4px solid #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    position: absolute;
+    bottom: 86px;
+    z-index: 4;
+    transition: all 0.4s ease;
+  }
+
+  .bed-area.sleeping .crong-bedroom {
+    bottom: 72px;
+    transform: rotate(-10deg) scale(0.92);
+    filter: brightness(0.9);
+  }
+
+  .zzz-bubble {
+    position: absolute;
+    top: -10px;
+    right: 25px;
+    font-size: 28px;
+    color: #fff;
+    text-shadow: 0 2px 4px #1e3a8a;
+    z-index: 15;
+    display: none;
+    animation: zzzFloat 1.5s ease-in-out infinite;
+  }
+  .bed-area.sleeping .zzz-bubble {
+    display: block;
+  }
+
+  @keyframes zzzFloat {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.7; }
+    50% { transform: translateY(-12px) scale(1.15); opacity: 1; }
+  }
+
+  .action-btn {
+    background: linear-gradient(180deg, #ffca28 0%, #ffb300 100%);
+    border: 4px solid #5c3a21;
+    border-radius: 22px;
+    padding: 12px 28px;
+    font-family: 'Jua', sans-serif;
+    font-size: 22px;
+    color: #3b2313;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #5c3a21;
+    z-index: 15;
+    transition: transform 0.1s;
+  }
+  .action-btn:active {
+    transform: translateY(5px);
+    box-shadow: 0 1px 0 #5c3a21;
+  }
+  .action-btn:disabled {
+    background: #cbd5e1;
+    color: #64748b;
+    border-color: #64748b;
+    box-shadow: 0 4px 0 #64748b;
+    cursor: not-allowed;
+  }
+
+  /* ================= 2. 식당 방 (왼쪽) - 8개 메뉴 그리드 ================= */
+  #room-kitchen {
+    background: linear-gradient(180deg, #ffe0b2 0%, #ffcc80 70%, #d7ccc8 70%, #bcaaa4 100%);
+    padding-top: 100px;
+  }
+
+  .kitchen-crong-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 4px;
+    margin-bottom: 2px;
+  }
+
+  .kitchen-crong {
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 4px solid #fff;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+  }
+
+  .kitchen-crong.eating {
+    animation: munch 0.35s ease-in-out 4;
+  }
+
+  @keyframes munch {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.16) rotate(5deg); }
+  }
+
+  .speech-bubble {
+    background: #fff;
+    border: 3px solid #5c3a21;
+    border-radius: 18px;
+    padding: 6px 14px;
+    font-size: 15px;
+    color: #3b2313;
+    margin-top: 4px;
+    position: relative;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.12);
+    text-align: center;
+  }
+
+  /* 8개 메뉴 그리드 (2열 4행) */
+  .meal-grid-8 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    width: 100%;
+    max-width: 440px;
+    padding: 0 16px;
+    margin-bottom: 14px;
+    max-height: 250px;
+    overflow-y: auto;
+  }
+
+  .meal-card-8 {
+    background: #ffffff;
+    border: 3px solid #5c3a21;
+    border-radius: 16px;
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 54px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #5c3a21;
+    transition: transform 0.1s;
+    text-align: left;
+  }
+
+  .meal-card-8:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #5c3a21;
+  }
+
+  .meal-card-8.cost-100 {
+    background: #fffbeb;
+    border-color: #d97706;
+    box-shadow: 0 4px 0 #92400e;
+  }
+
+  .meal-emoji-8 {
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+
+  .meal-info-8 {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-grow: 1;
+  }
+
+  .meal-title-8 {
+    font-size: 14px;
+    color: #3b2313;
+    font-weight: bold;
+    line-height: 1.1;
+  }
+
+  .meal-price-8 {
+    font-size: 11.5px;
+    color: #b45309;
+    font-weight: bold;
+    margin-top: 1px;
+  }
+
+  .meal-card-8.cost-100 .meal-price-8 {
+    color: #dc2626;
+  }
+
+  /* ================= 3. 화장실 방 (오른쪽) ================= */
+  #room-bathroom {
+    background: linear-gradient(180deg, #e0f7fa 0%, #b2ebf2 70%, #80deea 70%, #4dd0e1 100%);
+    padding-top: 98px;
+  }
+
+  .poop-grade-board {
+    width: 100%;
+    max-width: 390px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 3px solid #006064;
+    border-radius: 18px;
+    padding: 8px 10px;
+    box-shadow: 0 5px 0 rgba(0, 96, 100, 0.25);
+    z-index: 15;
+  }
+
+  .grade-board-title {
+    font-size: 14px;
+    color: #004d40;
+    text-align: center;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .grade-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .grade-item {
+    border-radius: 12px;
+    padding: 5px 2px;
+    text-align: center;
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .grade-item.g-normal { background: #efebe9; border-color: #8d6e63; }
+  .grade-item.g-silver { background: #eceff1; border-color: #78909c; }
+  .grade-item.g-gold { background: #fff8e1; border-color: #ffb300; }
+  .grade-item.g-rainbow {
+    background: linear-gradient(135deg, #ffebee, #fffde7, #e8f5e9, #e3f2fd, #f3e5f5);
+    border-color: #ab47bc;
+  }
+
+  .grade-icon { font-size: 20px; line-height: 1.1; }
+  .grade-label { font-size: 12px; color: #334155; margin-top: 2px; }
+  .grade-coin { font-size: 12px; color: #d97706; font-weight: bold; }
+
+  .bathroom-title {
+    background: #fff;
+    border: 2.5px solid #006064;
+    border-radius: 18px;
+    padding: 6px 14px;
+    font-size: 15px;
+    color: #004d40;
+    margin-top: 6px;
+    text-align: center;
+  }
+
+  .toilet-stage {
+    position: relative;
+    width: 240px;
+    height: 235px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 6px;
+  }
+
+  .toilet-tank {
+    width: 106px;
+    height: 68px;
+    background: #ffffff;
+    border: 4px solid #607d8b;
+    border-radius: 14px 14px 4px 4px;
+    position: relative;
+    z-index: 2;
+  }
+  .toilet-handle {
+    width: 22px;
+    height: 8px;
+    background: #b0bec5;
+    border: 2px solid #455a64;
+    border-radius: 4px;
+    position: absolute;
+    top: 14px;
+    right: -14px;
+  }
+
+  .toilet-bowl {
+    width: 140px;
+    height: 100px;
+    background: #ffffff;
+    border: 4px solid #607d8b;
+    border-radius: 20px 20px 65px 65px;
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 18px rgba(0,0,0,0.2);
+  }
+
+  .toilet-seat {
+    width: 152px;
+    height: 20px;
+    background: #eceff1;
+    border: 4px solid #607d8b;
+    border-radius: 14px;
+    position: absolute;
+    top: -8px;
+    z-index: 4;
+  }
+
+  .toilet-base {
+    width: 88px;
+    height: 40px;
+    background: #eceff1;
+    border: 4px solid #607d8b;
+    border-top: none;
+    border-radius: 0 0 16px 16px;
+    margin-top: -6px;
+    z-index: 2;
+  }
+
+  .crong-toilet {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 4px solid #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    position: absolute;
+    top: 8px;
+    z-index: 6;
+    transition: opacity 0.3s ease;
+  }
+
+  .crong-toilet.straining {
+    animation: strainShake 0.14s infinite;
+  }
+
+  @keyframes strainShake {
+    0% { transform: translate(-4px, -2px) rotate(-4deg); }
+    25% { transform: translate(4px, 2px) rotate(4deg); }
+    50% { transform: translate(-4px, 2px) rotate(-3deg); }
+    75% { transform: translate(4px, -2px) rotate(3deg); }
+    100% { transform: translate(0, 0) rotate(0); }
+  }
+
+  /* 변기 안 클로즈업 뷰 */
+  #toilet-interior-modal {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 120;
+    padding: 20px;
+  }
+
+  #toilet-interior-modal.show {
+    display: flex;
+  }
+
+  .bowl-closeup {
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #e0f7fa 45%, #ffffff 70%, #cfd8dc 100%);
+    border: 14px solid #ffffff;
+    box-shadow: 0 0 0 6px #607d8b, inset 0 12px 24px rgba(0,0,0,0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 20px;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.4); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .poop-graphic {
+    font-size: 86px;
+    line-height: 1;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.3));
+  }
+
+  .poop-rainbow {
+    background: linear-gradient(135deg, #ff1744, #ff9100, #ffea00, #00e676, #2979ff, #d500f9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 8px rgba(255, 215, 0, 0.7));
+  }
+
+  .poop-gold {
+    filter: sepia(1) saturate(6) hue-rotate(5deg) brightness(1.15) drop-shadow(0 4px 10px rgba(255, 193, 7, 0.8));
+  }
+
+  .poop-silver {
+    filter: grayscale(1) brightness(1.45) contrast(1.2) drop-shadow(0 4px 10px rgba(176, 190, 197, 0.8));
+  }
+
+  .poop-normal {
+    filter: none;
+  }
+
+  .poop-result-card {
+    background: #fff;
+    border: 4px solid #5c3a21;
+    border-radius: 22px;
+    padding: 18px 24px;
+    text-align: center;
+    max-width: 310px;
+    width: 100%;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+  }
+
+  .poop-name {
+    font-size: 28px;
+    color: #3b2313;
+    margin-bottom: 4px;
+  }
+
+  .poop-color-timer {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 6px;
+  }
+
+  .poop-reward {
+    font-size: 21px;
+    color: #16a34a;
+    margin-bottom: 14px;
+  }
+
+  /* 토스트 알림 */
+  #toast {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: rgba(30, 30, 30, 0.92);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 16px;
+    z-index: 300;
+    white-space: nowrap;
+    transition: transform 0.3s ease;
+    pointer-events: none;
+  }
+  #toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <!-- 시작 화면 -->
+  <div id="start-screen">
+    <div class="bg-cloud c1"></div>
+    <div class="bg-cloud c2"></div>
+
+    <div class="title-cloud-wrap">
+      <div class="title-cloud">
+        <div class="title-text">크롱키우기</div>
+      </div>
+    </div>
+
+    <img class="crong-photo start-crong" alt="크롱">
+
+    <button type="button" class="start-cloud-btn" id="btn-start-game">
+      <span class="start-btn-text">게임시작</span>
+    </button>
+  </div>
+
+  <!-- 상단 HUD -->
+  <div id="hud">
+    <div class="hud-pill" id="coin-pill">
+      <span class="coin-icon">C</span>
+      <span id="coin-display">300</span>
+    </div>
+    <div class="hud-pill" id="room-name-pill">크롱 방</div>
+  </div>
+
+  <!-- 하루 일과 진행 상태 -->
+  <div class="routine-bar">
+    <span id="routine-text">다음 할 일: 밥주기 (1/3)</span>
+    <div class="step-dots" id="step-dots">
+      <div class="dot current"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+
+  <!-- 좌우 화살표 버튼 -->
+  <button type="button" class="nav-arrow" id="btn-left" title="왼쪽 방">◀<span>식당</span></button>
+  <button type="button" class="nav-arrow" id="btn-right" title="오른쪽 방">▶<span>화장실</span></button>
+
+  <!-- 1. 크롱 방 (가운데 침대 + 옆 창문) -->
+  <div class="room active" id="room-bedroom">
+    <div id="night-tint"></div>
+
+    <!-- 창문 -->
+    <div class="window-frame">
+      <div class="window-sky">
+        <div class="sun-moon"></div>
+        <div class="star s1"></div>
+        <div class="star s2"></div>
+        <div class="star s3"></div>
+        <div class="window-cross-h"></div>
+        <div class="window-cross-v"></div>
+      </div>
+      <div class="window-label" id="window-time-text">☀️ 아침</div>
+    </div>
+
+    <!-- 밤잠 3초 타이머 배너 -->
+    <div class="sleep-timer-banner" id="sleep-timer-banner">
+      🌙 밤잠 자는 중... 3초 후 아침이 됩니다! (3)
+    </div>
+
+    <!-- 큰 침대 & 크롱 -->
+    <div class="bed-area" id="bed-area">
+      <div class="zzz-bubble">Zzz...</div>
+      <div class="bed-headboard"></div>
+      <div class="bed-pillow"></div>
+      <img class="crong-photo crong-bedroom" id="crong-bedroom" alt="크롱">
+      <div class="bed-mattress">
+        <div class="bed-blanket"></div>
+      </div>
+    </div>
+
+    <button type="button" class="action-btn" id="btn-sleep">낮잠 하기</button>
+  </div>
+
+  <!-- 낮잠 악몽 퇴치 미니게임 오버레이 -->
+  <div id="nightmare-overlay">
+    <div class="alarm-header">
+      <span class="siren-icon">🚨</span>
+      <div class="alarm-title">비상! 크롱이 악몽을 꾸고 있어요!</div>
+      <div class="alarm-subtitle">악당들을 마구 터치해서 물리치세요!</div>
+    </div>
+
+    <div class="nightmare-field" id="nightmare-field">
+      <!-- 악당들이 생성되는 영역 -->
+    </div>
+
+    <div class="nightmare-footer">
+      <div class="villain-counter" id="villain-counter">남은 악당: 0명</div>
+    </div>
+  </div>
+
+  <!-- 2. 식당 방 (왼쪽) - 8개 메뉴 개편 -->
+  <div class="room" id="room-kitchen">
+    <div class="kitchen-crong-wrap">
+      <img class="crong-photo kitchen-crong" id="kitchen-crong" alt="크롱">
+      <div class="speech-bubble" id="kitchen-speech">크롱! 배고파요~ 식사를 선택해주세요!</div>
+    </div>
+
+    <div class="meal-grid-8" id="meal-grid-8">
+      <!-- 50코인 메뉴 4개 -->
+      <button type="button" class="meal-card-8" onclick="buyMeal('딸기모찌', 50, '🍓')">
+        <div class="meal-emoji-8">🍓</div>
+        <div class="meal-info-8">
+          <div class="meal-title-8">딸기모찌</div>
+          <div class="meal-price-8">50 코인</div>
+        </div>
+      </button>
+
+      <button type="button" class="meal-card-8" onclick="buyMeal('피자설기', 50, '🍕')">
+        <div class="meal-emoji-8">🍕</div>
+        <div class="meal-info-8">
+          <div class="meal-title-8">피자설기</div>
+          <div class="meal-price-8">50 코인</div>
+        </div>
+      </button>
+
+      <button type="button" class="meal-card-8" onclick="buyMeal('두쫀쿠', 50, '🍪')">
+        <div class="meal-emoji-8">🍪</div>
+        <div class="meal-info-8">
+          <div class="meal-title-8">두쫀쿠</div>
+          <div class="meal-price-8">50 코인</div>
+        </div>
+      </button>
+
+      <button type="button" class="meal-card-8" onclick="buyMeal('불닭', 50, '🌶️')">
+        <div class="meal-emoji-8">🌶️</div>
+        <div class="meal-info-8">
+          <div class="meal-title-8">불닭</div>
+          <div class="meal-price-8">50 코인</div>
+        </div>
+      </button>
+
+      <!-- 100코인 메뉴 4개 -->
+      <button type="button" class="meal-card-8 cost-100" onclick="buyMeal('마라탕', 100, '🍲')">
+        <div class="meal-emoji-8">🍲</div>
+        <div class="meal-info-8">
+          <div class="meal-title-8">마라탕</div>
+          <div class="meal-price-8">100 코인</div>
+        </div>
+      </button>
+
+      <button type="button" class="meal-card-8 cost-100" onclick="buyMeal('엽떡', 100, '🥘')">
+        <div class="meal-emoji-8">🥘</div>
+        <div class="meal-info-8">
+          <div class="meal-title-8">엽떡</div>
+          <div class="meal-price-8">100 코인</div>
+        </div>
+      </button>
+
+      <button type="button" class="meal-card-8 cost-100" onclick="buyMeal('연어초밥', 100, '🍣')">
+        <div class="meal-emoji-8">🍣</div>
+        <div class="meal-info-8">
+          <div class="meal-title-8">연어초밥</div>
+          <div class="meal-price-8">100 코인</div>
+        </div>
+      </button>
+
+      <button type="button" class="meal-card-8 cost-100" onclick="buyMeal('훠궈', 100, '🍲')">
+        <div class="meal-emoji-8">🍲</div>
+        <div class="meal-info-8">
+          <div class="meal-title-8">훠궈</div>
+          <div class="meal-price-8">100 코인</div>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- 3. 화장실 방 (오른쪽) -->
+  <div class="room" id="room-bathroom">
+    <!-- 화장실 위쪽 똥 등급표 -->
+    <div class="poop-grade-board">
+      <div class="grade-board-title">💩 똥 등급표 (보상 코인)</div>
+      <div class="grade-grid">
+        <div class="grade-item g-normal">
+          <div class="grade-icon">💩</div>
+          <div class="grade-label">일반똥</div>
+          <div class="grade-coin">+500</div>
+        </div>
+        <div class="grade-item g-silver">
+          <div class="grade-icon">🥈</div>
+          <div class="grade-label">실버똥</div>
+          <div class="grade-coin">+1,000</div>
+        </div>
+        <div class="grade-item g-gold">
+          <div class="grade-icon">👑</div>
+          <div class="grade-label">황금똥</div>
+          <div class="grade-coin">+1,500</div>
+        </div>
+        <div class="grade-item g-rainbow">
+          <div class="grade-icon">🌈</div>
+          <div class="grade-label">무지개똥</div>
+          <div class="grade-coin">+2,000</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bathroom-title" id="bathroom-speech">밤잠을 자고 아침이 되면 똥을 쌀 수 있어요!</div>
+
+    <div class="toilet-stage">
+      <img class="crong-photo crong-toilet" id="crong-toilet" alt="크롱">
+      <div class="toilet-tank">
+        <div class="toilet-handle"></div>
+      </div>
+      <div class="toilet-bowl">
+        <div class="toilet-seat"></div>
+      </div>
+      <div class="toilet-base"></div>
+    </div>
+
+    <button type="button" class="action-btn" id="btn-poop">똥 싸기 💩</button>
+  </div>
+
+  <!-- 변기 안 똥 결과 모달 -->
+  <div id="toilet-interior-modal">
+    <div class="bowl-closeup">
+      <div class="poop-graphic" id="poop-graphic">💩</div>
+    </div>
+    <div class="poop-result-card">
+      <div class="poop-name" id="poop-result-name">일반똥</div>
+      <div class="poop-color-timer" id="poop-color-timer">뒷바탕 똥 색 유지: 4초</div>
+      <div class="poop-reward" id="poop-result-reward">+500 코인 획득 완료!</div>
+      <button type="button" class="action-btn" id="btn-collect-poop" style="width:100%;">물 내리기 🚽</button>
+    </div>
+  </div>
+
+  <!-- 토스트 메시지 -->
+  <div id="toast">알림</div>
+</div>
+
+<script>
+  const CRONG_PHOTO_B64 = "data:image/jpeg;base64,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";
+
+  document.querySelectorAll('.crong-photo').forEach(img => {
+    img.src = CRONG_PHOTO_B64;
+  });
+
+  // ================= 오디오 & 진동 =================
+  let audioCtx = null;
+  function ensureAudio() {
+    try {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    } catch (_) {}
+  }
+
+  function playSound(freq, duration, type = 'sine', gainVal = 0.25) {
+    try {
+      ensureAudio();
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (_) {}
+  }
+
+  function playSirenSound() {
+    try {
+      ensureAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(800, now);
+      osc.frequency.linearRampToValueAtTime(1400, now + 0.3);
+      osc.frequency.linearRampToValueAtTime(800, now + 0.6);
+      gain.gain.setValueAtTime(0.2, now);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(now + 0.6);
+    } catch (_) {}
+  }
+
+  function playPoopSound() {
+    try {
+      ensureAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc1.type = 'sawtooth';
+      osc1.frequency.setValueAtTime(160, now);
+      osc1.frequency.linearRampToValueAtTime(90, now + 0.6);
+      osc1.frequency.linearRampToValueAtTime(140, now + 1.2);
+      osc1.frequency.exponentialRampToValueAtTime(45, now + 1.6);
+
+      osc2.type = 'square';
+      osc2.frequency.setValueAtTime(80, now);
+      osc2.frequency.exponentialRampToValueAtTime(35, now + 1.6);
+
+      gain.gain.setValueAtTime(0.01, now);
+      gain.gain.linearRampToValueAtTime(0.65, now + 0.1);
+      gain.gain.setValueAtTime(0.5, now + 1.2);
+      gain.gain.exponentialRampToValueAtTime(0.005, now + 1.6);
+
+      osc1.connect(gain);
+      osc2.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + 1.65);
+      osc2.stop(now + 1.65);
+
+      setTimeout(() => {
+        playSound(523.25, 0.15, 'triangle', 0.4);
+        setTimeout(() => playSound(659.25, 0.15, 'triangle', 0.4), 120);
+        setTimeout(() => playSound(783.99, 0.28, 'triangle', 0.45), 240);
+      }, 1550);
+    } catch (_) {}
+  }
+
+  function triggerVibration(pattern) {
+    try {
+      if (navigator.vibrate) {
+        navigator.vibrate(pattern);
+      }
+    } catch (_) {}
+  }
+
+  // ================= 게임 상태 =================
+  const STEPS = [
+    { type: 'feed', label: '밥주기 (1/3)', time: 'morning' },
+    { type: 'nap',  label: '낮잠 자기 (1/2)', time: 'morning' },
+    { type: 'feed', label: '밥주기 (2/3)', time: 'morning' },
+    { type: 'nap',  label: '낮잠 자기 (2/2)', time: 'morning' },
+    { type: 'feed', label: '밥주기 (3/3)', time: 'morning' },
+    { type: 'night_sleep', label: '밤잠 하기', time: 'night' },
+    { type: 'poop', label: '아침 똥 싸기!', time: 'morning' }
+  ];
+
+  let state = {
+    coins: 300,
+    currentRoom: 0,
+    stepIndex: 0,
+    lastMealQuality: 0,
+    isBusy: false,
+    poopColorTimerId: null,
+    poopColorIntervalId: null,
+    villainsRemaining: 0,
+    sirenInterval: null
+  };
+
+  const appEl = document.getElementById('app');
+  const startScreen = document.getElementById('start-screen');
+  const btnStartGame = document.getElementById('btn-start-game');
+  const coinPill = document.getElementById('coin-pill');
+  const coinDisplay = document.getElementById('coin-display');
+  const roomNamePill = document.getElementById('room-name-pill');
+  const routineText = document.getElementById('routine-text');
+  const stepDots = document.getElementById('step-dots').children;
+
+  const btnLeft = document.getElementById('btn-left');
+  const btnRight = document.getElementById('btn-right');
+
+  const roomBedroom = document.getElementById('room-bedroom');
+  const roomKitchen = document.getElementById('room-kitchen');
+  const roomBathroom = document.getElementById('room-bathroom');
+
+  const windowTimeText = document.getElementById('window-time-text');
+  const bedArea = document.getElementById('bed-area');
+  const btnSleep = document.getElementById('btn-sleep');
+  const sleepTimerBanner = document.getElementById('sleep-timer-banner');
+
+  const nightmareOverlay = document.getElementById('nightmare-overlay');
+  const nightmareField = document.getElementById('nightmare-field');
+  const villainCounter = document.getElementById('villain-counter');
+
+  const kitchenCrong = document.getElementById('kitchen-crong');
+  const kitchenSpeech = document.getElementById('kitchen-speech');
+
+  const bathroomSpeech = document.getElementById('bathroom-speech');
+  const crongToilet = document.getElementById('crong-toilet');
+  const btnPoop = document.getElementById('btn-poop');
+
+  const toiletModal = document.getElementById('toilet-interior-modal');
+  const poopGraphic = document.getElementById('poop-graphic');
+  const poopResultName = document.getElementById('poop-result-name');
+  const poopColorTimer = document.getElementById('poop-color-timer');
+  const poopResultReward = document.getElementById('poop-result-reward');
+  const btnCollectPoop = document.getElementById('btn-collect-poop');
+
+  const toastEl = document.getElementById('toast');
+  let toastTimeout = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      toastEl.classList.remove('show');
+    }, 2200);
+  }
+
+  function addCoins(amount) {
+    state.coins += amount;
+    coinDisplay.textContent = state.coins.toLocaleString();
+    coinPill.classList.remove('coin-pop');
+    void coinPill.offsetWidth;
+    coinPill.classList.add('coin-pop');
+    setTimeout(() => coinPill.classList.remove('coin-pop'), 450);
+  }
+
+  function updateUI() {
+    coinDisplay.textContent = state.coins.toLocaleString();
+
+    const currentStep = STEPS[state.stepIndex];
+    routineText.textContent = '다음 할 일: ' + currentStep.label;
+
+    for (let i = 0; i < stepDots.length; i++) {
+      stepDots[i].className = 'dot';
+      if (i < state.stepIndex) stepDots[i].classList.add('done');
+      else if (i === state.stepIndex) stepDots[i].classList.add('current');
+    }
+
+    if (currentStep.time === 'night') {
+      roomBedroom.classList.add('is-night');
+      windowTimeText.textContent = '🌙 밤';
+    } else {
+      roomBedroom.classList.remove('is-night');
+      windowTimeText.textContent = '☀️ 아침';
+    }
+
+    roomBedroom.classList.remove('active');
+    roomKitchen.classList.remove('active');
+    roomBathroom.classList.remove('active');
+
+    if (state.currentRoom === 0) {
+      roomBedroom.classList.add('active');
+      roomNamePill.textContent = '크롱 방';
+      btnLeft.classList.remove('hidden');
+      btnLeft.innerHTML = '◀<span>식당</span>';
+      btnRight.classList.remove('hidden');
+      btnRight.innerHTML = '▶<span>화장실</span>';
+    } else if (state.currentRoom === -1) {
+      roomKitchen.classList.add('active');
+      roomNamePill.textContent = '식당';
+      btnLeft.classList.add('hidden');
+      btnRight.classList.remove('hidden');
+      btnRight.innerHTML = '▶<span>크롱 방</span>';
+    } else if (state.currentRoom === 1) {
+      roomBathroom.classList.add('active');
+      roomNamePill.textContent = '화장실';
+      btnLeft.classList.remove('hidden');
+      btnLeft.innerHTML = '◀<span>크롱 방</span>';
+      btnRight.classList.add('hidden');
+    }
+
+    if (currentStep.type === 'nap') {
+      btnSleep.disabled = false;
+      btnSleep.textContent = '낮잠 자기 💤';
+    } else if (currentStep.type === 'night_sleep') {
+      btnSleep.disabled = false;
+      btnSleep.textContent = '밤잠 하기 🌙';
+    } else if (currentStep.type === 'feed') {
+      btnSleep.disabled = true;
+      btnSleep.textContent = '먼저 밥을 주세요! (왼쪽 방)';
+    } else {
+      btnSleep.disabled = true;
+      btnSleep.textContent = '화장실로 가세요! (오른쪽 방)';
+    }
+
+    if (currentStep.type === 'feed') {
+      kitchenSpeech.textContent = '크롱! 배고파요~ 식사를 선택해주세요!';
+    } else if (currentStep.type === 'nap' || currentStep.type === 'night_sleep') {
+      kitchenSpeech.textContent = '배불러요! 크롱 방에서 잠을 자요~';
+    } else {
+      kitchenSpeech.textContent = '으으 배가 신호가 와요! 화장실로 가요!';
+    }
+
+    if (currentStep.type === 'poop') {
+      btnPoop.disabled = false;
+      bathroomSpeech.textContent = '아침이 되었어요! 변기에서 똥을 싸요!';
+    } else {
+      btnPoop.disabled = true;
+      bathroomSpeech.textContent = '밥과 잠을 모두 마치면 아침에 똥을 싸요!';
+    }
+  }
+
+  function handleStartGame(e) {
+    if (e) e.preventDefault();
+    ensureAudio();
+    startScreen.classList.add('hidden');
+    startScreen.style.display = 'none';
+    updateUI();
+    showToast('크롱 방에 오신 것을 환영합니다!');
+  }
+
+  btnStartGame.addEventListener('click', handleStartGame);
+
+  btnLeft.addEventListener('click', () => {
+    if (state.isBusy) return;
+    if (state.currentRoom > -1) {
+      state.currentRoom--;
+      updateUI();
+    }
+  });
+
+  btnRight.addEventListener('click', () => {
+    if (state.isBusy) return;
+    if (state.currentRoom < 1) {
+      state.currentRoom++;
+      updateUI();
+    }
+  });
+
+  // ================= 부엌 메뉴 구매 처리 (50코인 / 100코인) =================
+  window.buyMeal = function(name, cost, emoji) {
+    ensureAudio();
+    if (state.isBusy) return;
+    const currentStep = STEPS[state.stepIndex];
+    if (currentStep.type !== 'feed') {
+      showToast('지금은 밥을 먹을 때가 아니에요!');
+      return;
+    }
+
+    let futureMeals = 0;
+    for (let i = state.stepIndex + 1; i < STEPS.length; i++) {
+      if (STEPS[i].type === 'feed') futureMeals++;
+    }
+    const minReserveCoins = futureMeals * 50;
+
+    if (state.coins < cost || (state.coins - cost) < minReserveCoins) {
+      if (state.coins >= 50 && cost === 100 && (state.coins - 50) >= minReserveCoins) {
+        showToast('코인이 부족합니다! 다음 식사를 위해 50코인 메뉴를 선택하세요.');
+      } else {
+        showToast('코인이 부족합니다');
+      }
+      return;
+    }
+
+    state.coins -= cost;
+    state.isBusy = true;
+    state.lastMealQuality = cost === 100 ? 2 : 1;
+
+    kitchenCrong.classList.add('eating');
+    kitchenSpeech.textContent = `${emoji} ${name} 냠냠냠! 크롱! 맛있어요!`;
+    playSound(440, 0.12, 'sine', 0.2);
+    setTimeout(() => playSound(554.37, 0.12, 'sine', 0.2), 80);
+    setTimeout(() => playSound(659.25, 0.15, 'sine', 0.25), 160);
+
+    setTimeout(() => {
+      kitchenCrong.classList.remove('eating');
+      state.stepIndex++;
+      state.isBusy = false;
+
+      if (STEPS[state.stepIndex].type === 'night_sleep') {
+        showToast(`${name} 먹기 완료! 밤이 되었습니다. 🌙`);
+      } else {
+        showToast(`${name} 먹기 완료! 낮잠을 자러 크롱 방으로 가요.`);
+      }
+      updateUI();
+    }, 1300);
+  };
+
+  // ================= 잠자기 기능 (밤잠 3초 / 낮잠 악몽 게임) =================
+  btnSleep.addEventListener('click', () => {
+    ensureAudio();
+    if (state.isBusy) return;
+    const currentStep = STEPS[state.stepIndex];
+    if (currentStep.type !== 'nap' && currentStep.type !== 'night_sleep') {
+      return;
+    }
+
+    state.isBusy = true;
+    bedArea.classList.add('sleeping');
+
+    if (currentStep.type === 'night_sleep') {
+      let count = 3;
+      sleepTimerBanner.style.display = 'block';
+      sleepTimerBanner.textContent = `🌙 밤잠 자는 중... 3초 후 아침이 됩니다! (${count})`;
+      playSound(330, 0.2, 'sine', 0.2);
+
+      const timer = setInterval(() => {
+        count--;
+        if (count > 0) {
+          sleepTimerBanner.textContent = `🌙 밤잠 자는 중... ${count}초 후 아침이 됩니다! (${count})`;
+          playSound(330, 0.2, 'sine', 0.18);
+        } else {
+          clearInterval(timer);
+          sleepTimerBanner.style.display = 'none';
+          bedArea.classList.remove('sleeping');
+          state.stepIndex++;
+          state.isBusy = false;
+          showToast('아침이 밝았어요! ☀️ 오른쪽 화장실에서 똥을 싸요!');
+          updateUI();
+        }
+      }, 1000);
+
+    } else {
+      showToast('낮잠을 자는 중... 으악, 악몽을 꾸고 있어요! 🚨');
+      setTimeout(() => {
+        startNightmareGame();
+      }, 1200);
+    }
+  });
+
+  // 낮잠 악몽 퇴치 게임
+  const VILLAIN_EMOJIS = ['😈', '👾', '👹', '💀', '🧛', '🛸', '👻', '👺'];
+  function startNightmareGame() {
+    nightmareOverlay.classList.add('show');
+    nightmareField.innerHTML = '';
+
+    const count = 20;
+    state.villainsRemaining = count;
+    villainCounter.textContent = `남은 악당: ${count}명`;
+
+    playSirenSound();
+    triggerVibration([200, 100, 200, 100, 300]);
+    state.sirenInterval = setInterval(() => {
+      playSirenSound();
+      triggerVibration([150, 80, 150]);
+    }, 1200);
+
+    const width = nightmareField.clientWidth || 320;
+    const height = nightmareField.clientHeight || 300;
+
+    for (let i = 0; i < count; i++) {
+      const v = document.createElement('div');
+      v.className = 'villain';
+      const emoji = VILLAIN_EMOJIS[Math.floor(Math.random() * VILLAIN_EMOJIS.length)];
+      v.textContent = emoji;
+
+      const x = Math.random() * (width - 65);
+      const y = Math.random() * (height - 65);
+      v.style.left = `${x}px`;
+      v.style.top = `${y}px`;
+      v.style.animationDelay = `${Math.random() * 1.5}s`;
+
+      v.addEventListener('click', () => {
+        v.style.pointerEvents = 'none';
+        v.style.transform = 'scale(0.2)';
+        v.style.opacity = '0';
+
+        const puff = document.createElement('div');
+        puff.className = 'hit-puff';
+        puff.textContent = '💥';
+        puff.style.left = `${v.offsetLeft + 10}px`;
+        puff.style.top = `${v.offsetTop + 10}px`;
+        nightmareField.appendChild(puff);
+        setTimeout(() => puff.remove(), 450);
+
+        playSound(880, 0.12, 'sawtooth', 0.25);
+        triggerVibration([60]);
+
+        setTimeout(() => v.remove(), 200);
+
+        state.villainsRemaining--;
+        villainCounter.textContent = `남은 악당: ${state.villainsRemaining}명`;
+
+        if (state.villainsRemaining <= 0) {
+          clearInterval(state.sirenInterval);
+          setTimeout(finishNightmareGame, 500);
+        }
+      });
+
+      nightmareField.appendChild(v);
+    }
+  }
+
+  function finishNightmareGame() {
+    nightmareOverlay.classList.remove('show');
+    bedArea.classList.remove('sleeping');
+    state.stepIndex++;
+    state.isBusy = false;
+
+    playSound(659.25, 0.15, 'triangle', 0.3);
+    setTimeout(() => playSound(783.99, 0.15, 'triangle', 0.3), 100);
+    setTimeout(() => playSound(1046.5, 0.3, 'triangle', 0.35), 200);
+
+    showToast('악당 퇴치 완료! 크롱이 악몽에서 깨어났어요! ✨');
+    updateUI();
+  }
+
+  // ================= 똥 싸기 =================
+  function clearPoopBackground() {
+    clearTimeout(state.poopColorTimerId);
+    clearInterval(state.poopColorIntervalId);
+    state.poopColorTimerId = null;
+    state.poopColorIntervalId = null;
+    appEl.classList.remove('poop-bg-normal', 'poop-bg-silver', 'poop-bg-gold', 'poop-bg-rainbow');
+    poopColorTimer.textContent = '';
+  }
+
+  function applyPoopBackgroundFor4Sec(bgClass) {
+    clearPoopBackground();
+    appEl.classList.add(bgClass);
+
+    let secLeft = 4;
+    poopColorTimer.textContent = `화면 뒷바탕 똥 색 유지: ${secLeft}초`;
+
+    state.poopColorIntervalId = setInterval(() => {
+      secLeft--;
+      if (secLeft > 0) {
+        poopColorTimer.textContent = `화면 뒷바탕 똥 색 유지: ${secLeft}초`;
+      } else {
+        clearInterval(state.poopColorIntervalId);
+      }
+    }, 1000);
+
+    state.poopColorTimerId = setTimeout(() => {
+      clearPoopBackground();
+    }, 4000);
+  }
+
+  btnPoop.addEventListener('click', () => {
+    ensureAudio();
+    if (state.isBusy) return;
+    const currentStep = STEPS[state.stepIndex];
+    if (currentStep.type !== 'poop') {
+      showToast('아직 똥이 마렵지 않아요!');
+      return;
+    }
+
+    state.isBusy = true;
+    btnPoop.disabled = true;
+    crongToilet.classList.add('straining');
+    bathroomSpeech.textContent = '뿌직~ 끄응!! 힘을 주는 중...';
+
+    playPoopSound();
+    triggerVibration([300, 150, 350, 150, 450]);
+
+    setTimeout(() => {
+      crongToilet.classList.remove('straining');
+      crongToilet.style.opacity = '0';
+
+      const result = rollPoopRandom();
+
+      addCoins(result.coins);
+      applyPoopBackgroundFor4Sec(result.bgClass);
+
+      poopGraphic.className = 'poop-graphic ' + result.cssClass;
+      poopResultName.textContent = result.name;
+      poopResultReward.textContent = `+${result.coins.toLocaleString()} 코인 획득 완료!`;
+
+      setTimeout(() => {
+        toiletModal.classList.add('show');
+      }, 250);
+    }, 1600);
+  });
+
+  function rollPoopRandom() {
+    const r = Math.random() * 100;
+    const bonus = state.lastMealQuality * 6;
+
+    if (r < 10 + bonus) {
+      return {
+        name: '🌈 무지개똥!',
+        coins: 2000,
+        cssClass: 'poop-rainbow',
+        bgClass: 'poop-bg-rainbow'
+      };
+    } else if (r < 30 + bonus * 1.5) {
+      return {
+        name: '👑 황금똥!',
+        coins: 1500,
+        cssClass: 'poop-gold',
+        bgClass: 'poop-bg-gold'
+      };
+    } else if (r < 60 + bonus) {
+      return {
+        name: '🥈 실버똥!',
+        coins: 1000,
+        cssClass: 'poop-silver',
+        bgClass: 'poop-bg-silver'
+      };
+    } else {
+      return {
+        name: '💩 일반똥',
+        coins: 500,
+        cssClass: 'poop-normal',
+        bgClass: 'poop-bg-normal'
+      };
+    }
+  }
+
+  btnCollectPoop.addEventListener('click', () => {
+    clearPoopBackground();
+    state.stepIndex = 0;
+    state.lastMealQuality = 0;
+    state.isBusy = false;
+
+    toiletModal.classList.remove('show');
+    crongToilet.style.opacity = '1';
+    updateUI();
+    showToast('시원하게 물 내리기 완료! 새로운 아침이 시작됩니다!');
+  });
+
+  updateUI();
+</script>
+</body>
+</html>
